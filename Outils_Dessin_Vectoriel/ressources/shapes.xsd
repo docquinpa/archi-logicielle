@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:simpleType name="ColorType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="RED"/>
+            <xs:enumeration value="GREEN"/>
+            <xs:enumeration value="BLUE"/>
+            <xs:enumeration value="BLACK"/>
+            <xs:enumeration value="YELLOW"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="PointType">
+        <xs:attribute name="x" type="xs:int" use="required"/>
+        <xs:attribute name="y" type="xs:int" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="RectangleType">
+        <xs:sequence>
+            <xs:element name="p1" type="PointType"/>
+            <xs:element name="p2" type="PointType"/>
+        </xs:sequence>
+        <xs:attribute name="color" type="ColorType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="LineType">
+        <xs:sequence>
+            <xs:element name="p1" type="PointType"/>
+            <xs:element name="p2" type="PointType"/>
+        </xs:sequence>
+        <xs:attribute name="color" type="ColorType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="CircleType">
+        <xs:sequence>
+            <xs:element name="center" type="PointType"/>
+        </xs:sequence>
+        <xs:attribute name="radius" type="xs:int" use="required"/>
+        <xs:attribute name="color" type="ColorType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="EllipseType">
+        <xs:sequence>
+            <xs:element name="center" type="PointType"/>
+        </xs:sequence>
+        <xs:attribute name="hRadius" type="xs:int" use="required"/>
+        <xs:attribute name="vRadius" type="xs:int" use="required"/>
+        <xs:attribute name="color" type="ColorType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="ShapeGroupType">
+        <xs:sequence>
+            <xs:choice maxOccurs="unbounded">
+                <xs:element name="rectangle" type="RectangleType"/>
+                <xs:element name="line" type="LineType"/>
+                <xs:element name="circle" type="CircleType"/>
+                <xs:element name="ellipse" type="EllipseType"/>
+                <xs:element name="group" type="ShapeGroupType"/>
+            </xs:choice>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:element name="shapes" type="ShapeGroupType"/>
+
+</xs:schema>

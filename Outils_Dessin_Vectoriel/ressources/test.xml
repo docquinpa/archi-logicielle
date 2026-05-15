@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shapes name="DessinPrincipal" 
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="shapes.xsd">
+
+    <rectangle color="RED">
+        <p1 x="10" y="20"/>
+        <p2 x="110" y="120"/>
+    </rectangle>
+
+    <line color="BLUE">
+        <p1 x="0" y="0"/>
+        <p2 x="50" y="50"/>
+    </line>
+
+    <group name="FormesArrondies">
+        <circle radius="25" color="GREEN">
+            <center x="200" y="200"/>
+        </circle>
+        
+        <ellipse hRadius="40" vRadius="20" color="YELLOW">
+            <center x="300" y="150"/>
+        </ellipse>
+    </group>
+
+    <group name="">
+        <line color="BLACK">
+            <p1 x="10" y="10"/>
+            <p2 x="100" y="10"/>
+        </line>
+    </group>
+
+</shapes>
